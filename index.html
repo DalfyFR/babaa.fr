@@ -18,7 +18,7 @@
             ><strong>Izipopote</strong><span>Partage tes recettes et découvre celles des autres.</span><br /><span class="cta">Ouvrir</span></span
           >
         </a>
-        <a class="app" id="izizbort-apk" href="https://github.com/DalfyFR/babaa.fr/releases/latest/download/izizbort.apk" download>
+        <a class="app" id="izizbort-apk" href="https://github.com/DalfyFR/babaa.fr/releases/latest">
           <span class="logo"
             ><picture
               ><source srcset="/img/izizbort-sombre.webp" media="(prefers-color-scheme: dark)" />
@@ -47,14 +47,15 @@
       </footer>
     </main>
     <script>
-      // Dernière release Izizbort du dépôt public (tag « izizbort-vX.Y.Z », fichier « izizbort.apk ») :
-      // le bouton affiche sa version et pointe dessus. Sans réponse de GitHub, le lien « latest » reste.
+      // Dernière release Izizbort du dépôt public (tag « izizbort-vX.Y.Z », fichier « izizbort-X.Y.Z.apk », ou
+      // « izizbort.apk » pour les anciennes) : le bouton affiche sa version et pointe sur le fichier, qui se
+      // télécharge sous son nom. Sans réponse de GitHub, le lien mène à la page de la dernière release.
       fetch("https://api.github.com/repos/DalfyFR/babaa.fr/releases?per_page=30")
         .then((r) => (r.ok ? r.json() : []))
         .then((releases) => {
           const release = releases.find((x) => !x.draft && !x.prerelease && /^izizbort-v/.test(x.tag_name));
           if (!release) return;
-          const asset = release.assets.find((a) => a.name === "izizbort.apk");
+          const asset = release.assets.find((a) => /^izizbort(-\d+\.\d+\.\d+)?\.apk$/.test(a.name));
           if (asset) document.getElementById("izizbort-apk").href = asset.browser_download_url;
           document.getElementById("izizbort-version").textContent =
             "Dernière version : " + release.tag_name.replace(/^izizbort-v/, "");
