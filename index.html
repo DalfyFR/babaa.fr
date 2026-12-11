@@ -7,45 +7,79 @@
     <meta name="description" content="Petites applications faites maison, gratuites et sans publicité." />
     <link rel="stylesheet" href="/style.css" />
   </head>
-  <body>
+  <body class="home">
+    <div class="bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
     <main>
-      <h1>Babaa suite, <em>petites apps maison</em></h1>
-      <p class="lead">Des applications faites pour moi et partagées avec ceux qui en ont envie. Gratuites, sans publicité, et respectueuses de vos données.</p>
+      <p class="kicker reveal" style="--d: 0">Babaa suite</p>
+      <h1 class="reveal" style="--d: 1">Petites apps <em>maison</em></h1>
+      <p class="lead reveal" style="--d: 2">Des applications faites pour moi et partagées avec ceux qui en ont envie. Gratuites, sans publicité, et respectueuses de vos données.</p>
       <div class="apps">
-        <a class="app" href="https://izipopote.babaa.fr">
+        <div class="app reveal" style="--d: 3">
           <span class="logo tile"><img src="/img/izipopote.webp" alt="" /></span>
-          <span class="txt"
-            ><strong>Izipopote</strong><span>Partage tes recettes et découvre celles des autres.</span><br /><span class="cta">Ouvrir</span></span
-          >
-        </a>
-        <a class="app" id="izizbort-apk" href="https://github.com/DalfyFR/babaa.fr/releases/latest">
+          <span class="txt">
+            <a class="stretch" href="https://izipopote.babaa.fr"><strong>Izipopote</strong></a>
+            <span>Partage tes recettes et découvre celles des autres.</span>
+            <span class="actions"><span class="cta">Ouvrir <i aria-hidden="true">→</i></span></span>
+          </span>
+        </div>
+
+        <div class="app reveal" style="--d: 4">
           <span class="logo"
             ><picture
               ><source srcset="/img/izizbort-sombre.webp" media="(prefers-color-scheme: dark)" />
               <img src="/img/izizbort-clair.webp" alt="" /></picture
           ></span>
-          <span class="txt"
-            ><strong>Izizbort</strong><span>Compose tes séances de musculation, le chrono gère les pauses. App Android.</span><span class="version" id="izizbort-version"></span><br /><span class="cta">Télécharger l'APK</span></span
-          >
-        </a>
-        <a class="app" href="https://iziblouf.babaa.fr">
+          <span class="txt">
+            <a class="stretch" id="izizbort-apk" href="https://github.com/DalfyFR/babaa.fr/releases/latest"><strong>Izizbort</strong></a>
+            <span>Compose tes séances de musculation, le chrono gère les pauses. App Android.</span>
+            <span class="version" id="izizbort-version"></span>
+            <span class="actions">
+              <span class="cta">Télécharger l'APK <i aria-hidden="true">↓</i></span>
+              <span class="help">
+                <button type="button" class="help-btn" aria-expanded="false" aria-controls="apk-guide" aria-label="Comment installer l'APK ?">?</button>
+                <span class="guide" id="apk-guide" role="dialog" aria-label="Installer Izizbort">
+                  <span class="guide-head"><b>Installer Izizbort</b><span class="pill">Android uniquement</span></span>
+                  <span class="guide-note">Pas de version iPhone : l'APK ne s'installe que sur un téléphone ou une tablette Android.</span>
+                  <ol>
+                    <li><b>Télécharge l'APK</b> avec le bouton, puis ouvre-le depuis la notification ou le dossier <i>Téléchargements</i>.</li>
+                    <li><b>Donne l'autorisation.</b> Android bloque d'abord : touche <i>Paramètres</i>, active <i>Autoriser cette source</i> (installer des applis inconnues), puis reviens en arrière.</li>
+                    <li><b>Laisse Google vérifier.</b> Play Protect propose d'analyser l'appli : accepte. S'il signale une appli inconnue, choisis <i>Plus de détails</i> puis <i>Installer quand même</i>.</li>
+                    <li><b>Installe et ouvre</b> Izizbort. Crée une séance (exercices, séries, temps de repos), lance-la : le chrono enchaîne les pauses tout seul.</li>
+                  </ol>
+                  <span class="guide-foot">Mise à jour : retélécharge l'APK ici et installe-le par-dessus, sans désinstaller.</span>
+                </span>
+              </span>
+            </span>
+          </span>
+        </div>
+
+        <div class="app reveal" style="--d: 5">
           <span class="logo"
             ><picture
               ><source srcset="/img/iziblouf-sombre.webp" media="(prefers-color-scheme: dark)" />
               <img src="/img/iziblouf-clair.webp" alt="" /></picture
           ></span>
-          <span class="txt"
-            ><strong>Iziblouf</strong><span>Tu hésites ? Lance un tirage au sort, à suivre en direct.</span><br /><span class="cta"
-              >Ouvrir</span
-            ></span
-          >
-        </a>
+          <span class="txt">
+            <a class="stretch" href="https://iziblouf.babaa.fr"><strong>Iziblouf</strong></a>
+            <span>Tu hésites ? Lance un tirage au sort, à suivre en direct.</span>
+            <span class="actions"><span class="cta">Ouvrir <i aria-hidden="true">→</i></span></span>
+          </span>
+        </div>
       </div>
-      <footer>
+      <footer class="reveal" style="--d: 6">
         <a href="/rgpd/">Confidentialité</a><a href="/cgu/">Conditions d'utilisation</a
         ><span>Contact : <a href="mailto:contact@babaa.fr">contact@babaa.fr</a></span>
       </footer>
     </main>
+
+    <a class="nas" href="https://index.nasgwak.synology.me/" target="_blank" rel="noopener">
+      <span class="nas-ico" aria-hidden="true"
+        ><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="7" rx="2" /><rect x="3" y="13" width="18" height="7" rx="2" /><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6" /></svg
+      ></span>
+      <span class="nas-txt"><b>Index du NAS</b><small>d'autres apps</small></span>
+    </a>
+
     <script>
       // Dernière release Izizbort du dépôt public (tag « izizbort-vX.Y.Z », fichier « izizbort-X.Y.Z.apk », ou
       // « izizbort.apk » pour les anciennes) : le bouton affiche sa version et pointe sur le fichier, qui se
@@ -61,6 +95,44 @@
             "Dernière version : " + release.tag_name.replace(/^izizbort-v/, "");
         })
         .catch(() => {});
+
+      // Cartes : léger effet 3D et halo qui suit le pointeur (souris uniquement, mouvement réduit respecté).
+      const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!calm && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        document.querySelectorAll(".app").forEach((card) => {
+          card.addEventListener("pointermove", (e) => {
+            const r = card.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width;
+            const y = (e.clientY - r.top) / r.height;
+            card.style.setProperty("--mx", x * 100 + "%");
+            card.style.setProperty("--my", y * 100 + "%");
+            card.style.setProperty("--rx", (0.5 - y) * 5 + "deg");
+            card.style.setProperty("--ry", (x - 0.5) * 7 + "deg");
+          });
+          card.addEventListener("pointerleave", () => {
+            card.style.setProperty("--rx", "0deg");
+            card.style.setProperty("--ry", "0deg");
+          });
+        });
+      }
+
+      // Guide d'installation : s'ouvre au survol ou au focus, et reste ouvert au clic (utile sur mobile).
+      const help = document.querySelector(".help");
+      const btn = help.querySelector(".help-btn");
+      const setOpen = (open) => {
+        help.classList.toggle("open", open);
+        btn.setAttribute("aria-expanded", String(open));
+      };
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        setOpen(!help.classList.contains("open"));
+      });
+      help.querySelector(".guide").addEventListener("click", (e) => e.stopPropagation());
+      document.addEventListener("click", () => setOpen(false));
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") setOpen(false);
+      });
     </script>
   </body>
 </html>
