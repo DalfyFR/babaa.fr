@@ -27,32 +27,32 @@
           </span>
         </div>
 
-        <div class="app reveal" style="--d: 4">
+        <div class="app reveal" style="--d: 4" data-app="izizbort">
           <span class="logo"
             ><picture
               ><source srcset="/img/izizbort-sombre.webp" media="(prefers-color-scheme: dark)" />
               <img src="/img/izizbort-clair.webp" alt="" /></picture
           ></span>
           <span class="txt">
-            <a class="stretch" id="izizbort-apk" href="https://github.com/DalfyFR/babaa.fr/releases/latest"><strong>Izizbort</strong></a>
+            <a class="stretch apk" href="https://github.com/DalfyFR/babaa.fr/releases/latest"><strong>Izizbort</strong></a>
             <span>Compose tes séances de musculation, le chrono gère les pauses. App Android.</span>
-            <span class="version" id="izizbort-version"></span>
+            <span class="version"></span>
             <span class="actions">
               <span class="cta">Télécharger l'APK <i aria-hidden="true">↓</i></span>
-              <span class="help">
-                <button type="button" class="help-btn" aria-expanded="false" aria-controls="apk-guide" aria-label="Comment installer l'APK ?">?</button>
-                <span class="guide" id="apk-guide" role="dialog" aria-label="Installer Izizbort">
-                  <span class="guide-head"><b>Installer Izizbort</b><span class="pill">Android uniquement</span></span>
-                  <span class="guide-note">Pas de version iPhone : l'APK ne s'installe que sur un téléphone ou une tablette Android.</span>
-                  <ol>
-                    <li><b>Télécharge l'APK</b> avec le bouton, puis ouvre-le depuis la notification ou le dossier <i>Téléchargements</i>.</li>
-                    <li><b>Donne l'autorisation.</b> Android bloque d'abord : touche <i>Paramètres</i>, active <i>Autoriser cette source</i> (installer des applis inconnues), puis reviens en arrière.</li>
-                    <li><b>Laisse Google vérifier.</b> Play Protect propose d'analyser l'appli : accepte. S'il signale une appli inconnue, choisis <i>Plus de détails</i> puis <i>Installer quand même</i>.</li>
-                    <li><b>Installe et ouvre</b> Izizbort. Crée une séance (exercices, séries, temps de repos), lance-la : le chrono enchaîne les pauses tout seul.</li>
-                  </ol>
-                  <span class="guide-foot">Mise à jour : retélécharge l'APK ici et installe-le par-dessus, sans désinstaller.</span>
-                </span>
-              </span>
+              <button type="button" class="help-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="apk-guide" aria-label="Comment installer l'APK ?">?</button>
+            </span>
+          </span>
+        </div>
+
+        <div class="app reveal" style="--d: 5" data-app="iziup" hidden>
+          <span class="logo"><img src="/img/iziup.webp" alt="" /></span>
+          <span class="txt">
+            <a class="stretch apk" href="https://github.com/DalfyFR/babaa.fr/releases"><strong>Iziup</strong></a>
+            <span>Tes réveils et tes tâches réunis dans une seule app. App Android.</span>
+            <span class="version"></span>
+            <span class="actions">
+              <span class="cta">Télécharger l'APK <i aria-hidden="true">↓</i></span>
+              <button type="button" class="help-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="apk-guide" aria-label="Comment installer l'APK ?">?</button>
             </span>
           </span>
         </div>
@@ -84,19 +84,43 @@
       <span class="nas-txt"><b>Index du NAS</b><small>d'autres apps</small></span>
     </a>
 
+    <dialog class="guide" id="apk-guide" aria-labelledby="apk-guide-title">
+      <div class="guide-body">
+        <div class="guide-head">
+          <h2 id="apk-guide-title">Installer une app Android</h2>
+          <button type="button" class="guide-close" aria-label="Fermer">×</button>
+        </div>
+        <p class="guide-note"><span class="pill">Android uniquement</span> Pas de version iPhone : l'APK ne s'installe que sur un téléphone ou une tablette Android.</p>
+        <ol>
+          <li><b>Télécharge l'APK</b> avec le bouton, puis ouvre-le depuis la notification ou le dossier <i>Téléchargements</i>.</li>
+          <li><b>Donne l'autorisation.</b> Android bloque d'abord : touche <i>Paramètres</i>, active <i>Autoriser cette source</i> (installer des applis inconnues), puis reviens en arrière.</li>
+          <li><b>Laisse Google vérifier.</b> Play Protect propose d'analyser l'appli : accepte. S'il signale une appli inconnue, choisis <i>Plus de détails</i> puis <i>Installer quand même</i>.</li>
+          <li><b>Installe et ouvre</b> l'app.</li>
+        </ol>
+        <p class="guide-app" data-app="iziup" hidden><b>Pour Iziup :</b> au premier lancement, accepte les autorisations demandées (notifications, plein écran, batterie), sinon tes réveils peuvent ne pas sonner correctement.</p>
+        <p class="guide-foot">Mise à jour : retélécharge l'APK ici et installe-le par-dessus, sans désinstaller.</p>
+      </div>
+    </dialog>
+
     <script>
-      // Dernière release Izizbort du dépôt public (tag « izizbort-vX.Y.Z », fichier « izizbort-X.Y.Z.apk », ou
-      // « izizbort.apk » pour les anciennes) : le bouton affiche sa version et pointe sur le fichier, qui se
-      // télécharge sous son nom. Sans réponse de GitHub, le lien mène à la page de la dernière release.
-      fetch("https://api.github.com/repos/DalfyFR/babaa.fr/releases?per_page=30")
+      // Apps Android publiées dans les releases du dépôt public (tag « app-vX.Y.Z », fichier « app-X.Y.Z.apk », ou
+      // « app.apk » pour les anciennes) : la carte affiche la dernière version et pointe sur le fichier, qui se
+      // télécharge sous son nom. Sans réponse de GitHub, le lien reste celui écrit dans la carte.
+      // Les éléments data-app masqués (hidden) n'apparaissent qu'une fois la première release publiée.
+      const apkApps = ["izizbort", "iziup"];
+      fetch("https://api.github.com/repos/DalfyFR/babaa.fr/releases?per_page=100")
         .then((r) => (r.ok ? r.json() : []))
         .then((releases) => {
-          const release = releases.find((x) => !x.draft && !x.prerelease && /^izizbort-v/.test(x.tag_name));
-          if (!release) return;
-          const asset = release.assets.find((a) => /^izizbort(-\d+\.\d+\.\d+)?\.apk$/.test(a.name));
-          if (asset) document.getElementById("izizbort-apk").href = asset.browser_download_url;
-          document.getElementById("izizbort-version").textContent =
-            "Dernière version : " + release.tag_name.replace(/^izizbort-v/, "");
+          for (const app of apkApps) {
+            const release = releases.find((x) => !x.draft && !x.prerelease && x.tag_name.startsWith(app + "-v"));
+            if (!release) continue;
+            const file = new RegExp("^" + app + "(-\\d+\\.\\d+\\.\\d+)?\\.apk$");
+            const asset = release.assets.find((a) => file.test(a.name));
+            const card = document.querySelector('.app[data-app="' + app + '"]');
+            if (asset) card.querySelector(".apk").href = asset.browser_download_url;
+            card.querySelector(".version").textContent = "Dernière version : " + release.tag_name.slice(app.length + 2);
+            document.querySelectorAll('[data-app="' + app + '"]').forEach((el) => (el.hidden = false));
+          }
         })
         .catch(() => {});
 
@@ -120,23 +144,21 @@
         });
       }
 
-      // Guide d'installation : s'ouvre au survol ou au focus, et reste ouvert au clic (utile sur mobile).
-      const help = document.querySelector(".help");
-      const btn = help.querySelector(".help-btn");
-      const setOpen = (open) => {
-        help.classList.toggle("open", open);
-        btn.setAttribute("aria-expanded", String(open));
-      };
-      btn.addEventListener("click", (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        setOpen(!help.classList.contains("open"));
+      // Aide d'installation : une seule fenêtre, ouverte par le « ? » de chaque carte. <dialog> gère Échap, garde le
+      // focus à l'intérieur et le rend au bouton ; un clic à côté ferme aussi.
+      const guide = document.getElementById("apk-guide");
+      const helpBtns = document.querySelectorAll(".help-btn");
+      helpBtns.forEach((btn) =>
+        btn.addEventListener("click", () => {
+          guide.showModal();
+          btn.setAttribute("aria-expanded", "true");
+        }),
+      );
+      guide.querySelector(".guide-close").addEventListener("click", () => guide.close());
+      guide.addEventListener("click", (e) => {
+        if (e.target === guide) guide.close();
       });
-      help.querySelector(".guide").addEventListener("click", (e) => e.stopPropagation());
-      document.addEventListener("click", () => setOpen(false));
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") setOpen(false);
-      });
+      guide.addEventListener("close", () => helpBtns.forEach((btn) => btn.setAttribute("aria-expanded", "false")));
     </script>
   </body>
 </html>
